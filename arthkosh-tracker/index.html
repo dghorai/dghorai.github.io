@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArthkoshTracker — End-User Process Document (SOP)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --code-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--code-bg);
+      border-radius: 6px;
+    }
+
+    code {
+      padding: 2px 6px;
+      font-size: 0.9em;
+    }
+
+    pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      margin: 10px 0 16px;
+    }
+
+    ul, ol {
+      margin: 8px 0 16px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">Standard Operating Procedure</div>
+      <h1>ArthkoshTracker — End-User Process Document</h1>
+      <p class="subtitle">How to launch, initialize, use, back up, and troubleshoot the local-first Streamlit + SQLite personal finance and family budget tracker.</p>
+    </header>
+
+    <section>
+      <h2>1. Document Control</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">Application</th>
+            <td>Budgeting Tracker / ArthkoshTracker (<code>v1.0.0</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Launch Commands</th>
+            <td><code>arthkoshtracker</code> or <code>python app.py</code> (optional Windows script: <code>ArthkoshTracker.bat</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Storage Engine</th>
+            <td>Local SQLite database files (<code>.db</code>, <code>.sqlite</code>, <code>.sqlite3</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Author Reference</th>
+            <td>Debabrata Ghorai, PhD</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Prerequisites</h2>
+      <ul>
+        <li>Python 3.10+ installed on the machine (or in your active virtual/Conda environment).</li>
+        <li>Core packages installed: <code>streamlit</code>, <code>pandas</code>, and <code>altair</code> (plus optional <code>plotly</code> and <code>matplotlib</code> for the Portfolio Summary yearly line chart).</li>
+        <li>Repository layout intact with <code>app.py</code> at the project root and <code>src/streamlit_app.py</code> inside <code>src/</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Startup &amp; Database Initialization</h2>
+      <ol>
+        <li>
+          <strong>Verify version (optional):</strong> Open a terminal in the project root and run:
+          <pre><code>arthkoshtracker -v
+# or
+python app.py -v</code></pre>
+          Expected output: <code>Budgeting Tracker v1.0.0</code>.
+        </li>
+        <li>
+          <strong>Start the application:</strong> Run <code>arthkoshtracker</code> or <code>python app.py</code> (extra Streamlit flags such as <code>--server.port 8502</code> are forwarded), or double-click <code>ArthkoshTracker.bat</code> on Windows.
+        </li>
+        <li>
+          <strong>Select or create a SQLite database:</strong>
+          <ul>
+            <li><strong>Use Existing Database:</strong> Browse or enter a folder/file path and select a <code>.db</code>, <code>.sqlite</code>, or <code>.sqlite3</code> file.</li>
+            <li><strong>Create New SQLite Database:</strong> Choose a target folder, enter a filename (<code>.db</code> is appended automatically if omitted), toggle overwrite only if intended, and click <strong>Create and Open Database</strong>.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. Recurring User Workflows</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Cadence</th>
+            <th>Workspace Tab</th>
+            <th>Procedure</th>
+            <th>Expected Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Daily / Ad-hoc</td>
+            <td><strong>Expenses Table</strong></td>
+            <td>Add rows via <strong>+ Add New Row</strong> or the bottom <code>+</code> row; fill <code>Date</code>, <code>Primary Category</code>, <code>Description</code>, and <code>Amount</code>; manage primary categories in the sidebar.</td>
+            <td>Entries persist in SQLite; the category filter popover displays total spend, count, average, and share.</td>
+          </tr>
+          <tr>
+            <td>Weekly / Monthly</td>
+            <td><strong>Dashboard</strong></td>
+            <td>Set <strong>Start Date</strong> and <strong>End Date</strong> to inspect total spend (<code>₹</code>), category cards, pie chart, and daily trend.</td>
+            <td>Fast visual verification of spending mix and anomalies.</td>
+          </tr>
+          <tr>
+            <td>Monthly</td>
+            <td><strong>Budgeting Template</strong></td>
+            <td>Update <strong>Savings</strong>, <strong>Needs</strong>, and <strong>Wants</strong> targets; mark <code>✅</code>, <code>⏸️</code>, or <code>❌</code> in <strong>Follow Up</strong>; maintain <strong>Subscriptions</strong> and <strong>EMIs &amp; Work</strong>.</td>
+            <td>Shared categories, linked summaries, next recharge dates, and yearly costs stay synchronized in SQLite.</td>
+          </tr>
+          <tr>
+            <td>Periodic / Annual</td>
+            <td><strong>Investments</strong></td>
+            <td>Select an instrument tab (PPF, SSY, NPS, APY, Real Estate, Insurance, Mutual Fund SIP, ETF / Stock, or custom tabs), add account tables as needed, and record transactions.</td>
+            <td>Status-enabled instruments build yearly monthly-breakdown tables; optional <code>interest: &lt;amt&gt;</code> in notes feeds interest credit.</td>
+          </tr>
+          <tr>
+            <td>Quarterly / Annual</td>
+            <td><strong>Portfolio Summary</strong></td>
+            <td>Update <strong>Financial Status</strong>, <strong>Yearly Status</strong> (use <strong>Auto-Fill Cumulative</strong> when needed), and <strong>This Year Investment</strong>.</td>
+            <td>Snapshot tables and the yearly comparison line chart save to SQLite.</td>
+          </tr>
+          <tr>
+            <td>Scratchpad</td>
+            <td><strong>Eclectic</strong></td>
+            <td>Edit <code>C1</code>–<code>C15</code> cells inline (<code>Enter</code> to commit, arrow keys to navigate), add or delete rows, and apply range colors.</td>
+            <td>Cell text, numeric totals, and color maps remain saved across sessions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Backup, Switching Databases &amp; Troubleshooting</h2>
+      <ul>
+        <li><strong>Backups:</strong> Copy the active SQLite file to a safe or encrypted backup location after closing or finishing updates.</li>
+        <li><strong>Separate terms or years:</strong> Create a new database file on startup (for example, <code>finance_tracker_2026.db</code>).</li>
+        <li><strong>Headless sessions:</strong> If native OS folder/file dialogs cannot open, type or paste the folder or database file path directly into the text fields.</li>
+        <li><strong>Packaging guidance:</strong> Prefer <code>pyproject.toml</code> installation or a thin launcher wrapper over freezing Streamlit with PyInstaller.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">Known Caveats</div>
+        <ul>
+          <li><strong>Database routing consistency:</strong> <code>src/dashboard.py</code> and <code>src/expenses_table.py</code> reference <code>DEFAULT_DB_PATH</code> directly rather than accepting an override argument like the other tabs, so verify which <code>.db</code> file is active if switching databases mid-session.</li>
+          <li><strong>Installed wheel paths:</strong> <code>DEFAULT_DB_PATH</code> resolves relative to <code>BASE_DIR / "artifacts" / "finance_tracker.db"</code>, which suits editable/repo runs best; consider user-data paths if distributing wheels broadly.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
